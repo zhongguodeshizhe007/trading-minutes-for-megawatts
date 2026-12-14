@@ -1,0 +1,8 @@
+Study (Journal),Empirical Truck GPS,Isolates Cross-Veh Sync,UC/OC/SC Coupling,"Reliable (G,N) Frontier",Analytical Bounds,CF / Transformer / Cost
+"Borlaug et al. (2021), Nature Energy",Yes (US fleets),No,Partial (UC/delay),No (G only),No,Yes (feeder)
+"Einolander & Lahdelma (2022), Energy",No (passenger EV),Partial (Copula),No,No,No,No
+"Shoman et al. (2023), Transp. Res. D",Partial (EU routes),No,No (demand only),No,No,Partial (public MW)
+"Klein & Schiffer (2023), Transp. Sci.",No (synthetic),No,Yes (smart opt.),No,No,No
+"Tuviala et al. (2025), Energy",Partial (Nordic),No,Yes (depot/en-route),No,No,Yes (TCO)
+"Paper et al. (2026), eTransportation",Yes (DT-CARGO ext.),No,Partial (fixed P),No,No,Partial (peak MW)
+"This Study (V13, target: Energy)",Yes (DT-CARGO v2),Yes (Dual-Layer Prop. 1),Yes (Periodic 2x2+OC),Yes (50 & 150 kW),Yes (Periodic CWEPT),Yes (CF + IEC + gamma)
