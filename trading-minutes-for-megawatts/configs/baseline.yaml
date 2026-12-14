@@ -1,0 +1,85 @@
+# V13 Final Empirically Calibrated Configuration (Elsevier Energy)
+
+paths:
+  raw_data_dir: "./data_raw/dt_cargo_v2"   # Override via env var DT_CARGO_RAW_DIR
+  project_root: "."
+
+seed: 20261211
+
+# Primary continuous high-quality fleets (F6 transparently audited & excluded due to 15-52 km gaps & 22d span)
+primary_fleets: [1, 2, 3, 4, 5]
+
+time:
+  timezone: "Europe/Berlin"
+  dt_hours: 0.25          # 15 minutes -> T = 96 slots per operational day
+  T_slots: 96
+  t_set_min: 10.0         # plug-in preparation overhead (min)
+  t_buf_min: 10.0         # pre-departure buffer (min) -> baseline delta_prep = 20 min
+
+physics:
+  g: 9.81
+  C_rr: 0.0055
+  rho_a: 1.225
+  Cd_Af: 5.5
+  eta_drive: 0.88
+  eta_regen: 0.65
+  P_aux_w: 5000.0
+  kappa: 1.0
+  default_gcw_kg: 40000.0
+  load_factor_semi: 0.675
+  load_factor_rigid: 0.72
+  max_accel_mps2: 2.5
+  max_speed_mps: 30.0
+  fallback_kwh_per_km: 1.25
+
+battery_and_charger:
+  B_cap_kwh: 600.0
+  soc_min: 0.15
+  soc_max: 0.95
+  soc_init: 0.85          # reference only; V13 uses Periodic Steady-State B_0 in [B_min, B_max], B_T >= B_0
+  P_port_kw: 150.0        # Primary high-power depot regime (mixed-shift / regional)
+  P_port_slow_kw: 50.0    # Secondary overnight slow-charging depot regime
+  P_veh_kw: 350.0
+  eta_c: 0.92
+
+dwell_rules:
+  max_track_gap_high_m: 500.0
+  max_r_signal_loss_high: 0.20
+  min_med_dwell_min: 30.0
+  max_no_activity_gap_m: 1500.0
+
+panel_selection:
+  min_veh_active_days_ratio: 0.50
+  min_fleet_daily_coverage: 0.50
+  fleet6_hub_cid: 809
+  fleet6_top_n_veh: 25
+  fleet6_start_date: "2023-10-01"
+  fleet6_end_date: "2023-12-22"
+
+counterfactual:
+  R_reps: 30              # UNIFORM matched replications across ALL N & ALL policies (guarantees exact T6!)
+  min_stratum_days: 5
+  arrival_windows_min: [15, 30, 60]
+  tail_beta: 0.20
+
+reliability:
+  epsilons: [0.10, 0.05]  # 90% and 95% target reliability
+
+solver:
+  mip_gap: 1.0e-3
+  time_limit_sec: 2.0
+  n_jobs: 10
+
+grid_and_economics:
+  transformer_tiers_kva: [400, 630, 1000, 1600, 2500]
+  power_factor: 0.95
+  gamma_grid_kw_per_port: [0, 2, 4, 6, 8, 10, 12, 15, 20, 25, 30]
+  subfleet_draws: 15
+  bootstrap_B: 1000
+
+sensitivity:
+  kappa_values: [0.85, 1.00, 1.15]
+  delta_prep_min_values: [10.0, 20.0, 30.0]
+  B_cap_values: [450.0, 600.0, 750.0]
+  P_port_values: [50.0, 100.0, 150.0, 300.0]
+  dt_hours_values: [0.5, 0.25]
